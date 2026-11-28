@@ -43,6 +43,7 @@ Command-line tools and services installed through Homebrew.
 | [KitFlow](https://github.com/Joynik/KitFlow) | Start projects and maintain configuration standards | `brew install joynik/tap/kitflow` |
 | [mackeep-cli](https://github.com/Joynik/mackeep) | Backup and keep your application settings in sync | `brew install joynik/tap/mackeep-cli` |
 | [osm](https://github.com/Joynik/obsidian-semantic-mcp) | Local MCP server for semantic search in Obsidian vaults | `brew install joynik/tap/osm` |
+| [pi](https://github.com/earendil-works/pi) | Extensible AI coding agent for the terminal | `brew install joynik/tap/pi` |
 | [qdrant](https://qdrant.tech) | Vector search engine and database for AI applications | `brew install joynik/tap/qdrant` |
 
 ## Installation
