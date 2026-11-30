@@ -1,8 +1,8 @@
 cask "patchbay" do
-  version "0.6.0"
-  sha256 "fcb3fc56c15e202611792f895d27e07fe52078ddc2f99441ef312486e3bf094b"
+  version "0.7.0"
+  sha256 "16b0a333aac22e0b5b92b829ba9865c6bd54d87bebad2e7509dee12faa56ab5c"
 
-  url "https://github.com/Joynik/Patchbay/releases/download/#{version}/Patchbay-#{version}-macos-arm64.zip"
+  url "https://github.com/Joynik/Patchbay/releases/download/#{version}/Patchbay-#{version}-macos-arm64.dmg"
   name "Patchbay"
   desc "Manage MCP server configurations across AI agents"
   homepage "https://github.com/Joynik/Patchbay"
