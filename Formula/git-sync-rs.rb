@@ -6,6 +6,8 @@ class GitSyncRsRustRequirement < Requirement
   env do
     ENV.prepend_path "PATH", which("cargo").dirname
     ENV["RUSTC"] = which("rustc").to_s
+    # Homebrew can set HOME to a temporary directory during the build.
+    ENV["RUSTUP_HOME"] ||= File.join(Dir.home(ENV.fetch("USER")), ".rustup")
   end
 
   def message
