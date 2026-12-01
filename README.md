@@ -4,8 +4,8 @@ A collection of macOS applications and command-line tools available through Home
 
 ## Requirements
 
-- macOS
-- [Homebrew](https://brew.sh/) installed on your Mac
+- macOS for casks. See formula descriptions for Linux support.
+- [Homebrew](https://brew.sh/) installed on your system
 
 If Homebrew is not installed yet, run the following command in Terminal:
 
@@ -40,6 +40,7 @@ Command-line tools and services installed through Homebrew.
 
 | Package | Description | Install |
 | --- | --- | --- |
+| [git-sync-rs](https://github.com/colonelpanic8/git-sync-rs) | Automatic Git repository synchronization with file watching. macOS ARM64 and Linux ARM64/x86-64. | `brew install joynik/tap/git-sync-rs` |
 | [kitflow](https://github.com/Joynik/KitFlow) | Start projects and maintain configuration standards | `brew install joynik/tap/kitflow` |
 | [mackeep-cli](https://github.com/Joynik/mackeep) | Backup and keep your application settings in sync | `brew install joynik/tap/mackeep-cli` |
 | [osm](https://github.com/Joynik/obsidian-semantic-mcp) | Local MCP server for semantic search in Obsidian vaults | `brew install joynik/tap/osm` |
@@ -61,3 +62,13 @@ brew install joynik/tap/<formula>
 ```
 
 Replace `<cask>` or `<formula>` with a package name from the tables above.
+
+## Run Git Sync RS as a service
+
+1. Run `git-sync-rs init` to create a configuration file.
+2. Open the file printed by the command and replace the example repositories with your own. Use absolute paths.
+3. Run `brew services start git-sync-rs` as the same user. On Linux, this requires a running systemd user session.
+
+Check the service with `brew services info git-sync-rs`. The log is at
+`$(brew --prefix)/var/log/git-sync-rs.log`. Stop the service with
+`brew services stop git-sync-rs`.

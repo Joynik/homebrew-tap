@@ -55,8 +55,9 @@ class ArtifactTests(unittest.TestCase):
         data = osm_archive(**archive_options) if name == 'osm' else b'archive bytes'
         assets = [{'name': url.rsplit('/', 1)[1], 'state': 'uploaded',
                    'browser_download_url': url,
-                   'digest': 'sha256:' + hashlib.sha256(data).hexdigest()} for url in urls]
-        tag = urls[0].split('/download/')[1].split('/')[0]
+                   'digest': 'sha256:' + hashlib.sha256(data).hexdigest()}
+                  for url in urls if '/releases/download/' in url]
+        tag = assets[0]['browser_download_url'].split('/download/')[1].split('/')[0] if assets else None
         release = dict(tag_name=tag, draft=False, prerelease=False, assets=assets)
         def download(url):
             if url.startswith('https://api.github.com/'):
