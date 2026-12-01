@@ -1,3 +1,18 @@
+class GitSyncRsRustRequirement < Requirement
+  fatal true
+
+  satisfy(build_env: false) { %w[cargo rustc].all? { |tool| which(tool) } }
+
+  env do
+    ENV.prepend_path "PATH", which("cargo").dirname
+    ENV["RUSTC"] = which("rustc").to_s
+  end
+
+  def message
+    "Git Sync RS needs cargo and rustc on your PATH to build from source."
+  end
+end
+
 class GitSyncRs < Formula
   desc "Automatically synchronize Git repositories with file watching"
   homepage "https://github.com/colonelpanic8/git-sync-rs"
@@ -12,7 +27,7 @@ class GitSyncRs < Formula
   end
 
   depends_on "pkgconf" => :build
-  depends_on "rust" => :build
+  depends_on GitSyncRsRustRequirement => :build
   depends_on "git"
   depends_on "openssl@3"
 
@@ -21,6 +36,7 @@ class GitSyncRs < Formula
   end
 
   def install
+    ENV["CARGO_HOME"] = buildpath/".cargo-home"
     system "cargo", "install", *std_cargo_args
   end
 
