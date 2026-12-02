@@ -1,26 +1,8 @@
-class GitSyncRsRustRequirement < Requirement
-  fatal true
-
-  satisfy(build_env: false) { %w[cargo rustc].all? { |tool| which(tool) } }
-
-  env do
-    ENV.prepend_path "PATH", which("cargo").dirname
-    ENV["RUSTC"] = which("rustc").to_s
-    # Homebrew can set HOME to a temporary directory during the build.
-    ENV["RUSTUP_HOME"] ||= File.join(Dir.home(ENV.fetch("USER")), ".rustup")
-  end
-
-  def message
-    "Git Sync RS needs cargo and rustc on your PATH to build from source."
-  end
-end
-
 class GitSyncRs < Formula
   desc "Automatically synchronize Git repositories with file watching"
   homepage "https://github.com/colonelpanic8/git-sync-rs"
-  url "https://github.com/colonelpanic8/git-sync-rs/archive/refs/tags/v0.9.2.tar.gz"
   version "0.9.2"
-  sha256 "0444c9c6bf55e0aed984e29e04b25ebd5b36442b151101d2173e9fdb3101646b"
+  revision 1
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
@@ -28,18 +10,29 @@ class GitSyncRs < Formula
     strategy :github_latest
   end
 
-  depends_on "pkgconf" => :build
-  depends_on GitSyncRsRustRequirement => :build
   depends_on "git"
-  depends_on "openssl@3"
 
   on_macos do
+    depends_on macos: :sonoma
     depends_on arch: :arm64
+
+    url "https://github.com/Joynik/git-sync-rs/releases/download/v#{version}/git-sync-rs-macos-arm64.tar.gz"
+    sha256 "7cd275c142fdd078e0515568e68712264081fabb173f8c66e472811b04325bdf"
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/Joynik/git-sync-rs/releases/download/v#{version}/git-sync-rs-linux-arm64.tar.gz"
+      sha256 "bc8439334ecd9e4f4fa08c8d2c152701c36ba46573686b029d091ebe3bd6b511"
+    end
+    on_intel do
+      url "https://github.com/Joynik/git-sync-rs/releases/download/v#{version}/git-sync-rs-linux-x86_64.tar.gz"
+      sha256 "09b74d12537a372e6404cf2b05cc6af89542e04418e9cba86f692a23adf66920"
+    end
   end
 
   def install
-    ENV["CARGO_HOME"] = buildpath/".cargo-home"
-    system "cargo", "install", *std_cargo_args
+    bin.install "git-sync-rs"
   end
 
   def caveats
