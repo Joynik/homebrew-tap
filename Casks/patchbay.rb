@@ -16,4 +16,9 @@ cask "patchbay" do
   depends_on :macos
 
   app "Patchbay.app"
+
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Patchbay.app"]
+  end
 end
