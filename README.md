@@ -40,7 +40,7 @@ Command-line tools and services installed through Homebrew.
 
 | Package | Description | Install |
 | --- | --- | --- |
-| [gitsync](https://github.com/Joynik/GitSync) | Automatic Git repository synchronization with file watching. macOS ARM64 and Linux ARM64/x86-64. | `brew install joynik/tap/gitsync` |
+| [gitsync](https://github.com/Joynik/GitSync) | Automatic Git repository synchronization with file watching. macOS ARM64 and Linux ARM64/x86-64 (glibc 2.39 or later). | `brew install joynik/tap/gitsync` |
 | [kitflow](https://github.com/Joynik/KitFlow) | Start projects and maintain configuration standards | `brew install joynik/tap/kitflow` |
 | [mackeep-cli](https://github.com/Joynik/mackeep) | Backup and keep your application settings in sync | `brew install joynik/tap/mackeep-cli` |
 | [osm](https://github.com/Joynik/obsidian-semantic-mcp) | Local MCP server for semantic search in Obsidian vaults | `brew install joynik/tap/osm` |
