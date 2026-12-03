@@ -1,7 +1,7 @@
 class Gitsync < Formula
   desc "Automatically synchronize Git repositories with file watching"
   homepage "https://github.com/Joynik/GitSync"
-  version "0.13.0"
+  version "0.14.0"
   license "MIT"
 
   livecheck do
@@ -16,17 +16,17 @@ class Gitsync < Formula
     depends_on arch: :arm64
 
     url "https://github.com/Joynik/GitSync/releases/download/#{version}/gitsync-#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "e712200c6ff718ec05ad360df4a148740844543ef3426891e67fc9f875cd6d66"
+    sha256 "8175a905593940b5800cffad3c8b55c70343915e8d5810b55d8b3d74c539ca5f"
   end
 
   on_linux do
     on_arm do
       url "https://github.com/Joynik/GitSync/releases/download/#{version}/gitsync-#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "b815aac02794ddae3a8feb9cee5b5298fbf4e329cf6099f84560f1fa0d906f2d"
+      sha256 "b261566946fa961ee304002d7d790c1614a933614bd1aa3098cd22d2fec93657"
     end
     on_intel do
       url "https://github.com/Joynik/GitSync/releases/download/#{version}/gitsync-#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b2980a99d002e31269e27583085e83fb802eae035ddc62590c703d370877a30c"
+      sha256 "c721f9b7db3d8f1f7beb8328ed7b0e3ca7d062faacaa671e5da1b3473acdc7c0"
     end
   end
 
