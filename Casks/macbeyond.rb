@@ -1,5 +1,6 @@
 cask "macbeyond" do
   version "0.1.1"
+  sha256 "8fb043a69d6cec6fa67b367d62fa55979a66df126c67b26d596716dcce4e1c62"
 
   url "https://github.com/Joynik/MacBeyond/releases/download/#{version}/MacBeyond-#{version}-macos-arm64.dmg"
   name "MacBeyond"
@@ -13,8 +14,6 @@ cask "macbeyond" do
 
   depends_on arch: :arm64
   depends_on macos: :golden_gate
-
-  disable! date: "2026-12-07", because: "the first DMG release and its SHA-256 are pending"
 
   app "MacBeyond.app"
 
