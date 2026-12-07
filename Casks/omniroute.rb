@@ -1,6 +1,6 @@
 cask "omniroute" do
-  version "3.8.54"
-  sha256 "175e524f0a5021d22ffc4c6e67f44b931dcacd61d5d5f014b2874a31efdc7656"
+  version "3.8.55"
+  sha256 "8ca785af90baa267660f42770fa4601850840bdb47c751ee651daa1ede110cf4"
 
   url "https://github.com/diegosouzapw/OmniRoute/releases/download/v#{version}/OmniRoute-#{version}.dmg"
   name "OmniRoute"
