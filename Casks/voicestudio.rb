@@ -1,6 +1,6 @@
 cask "voicestudio" do
-  version "0.5.9"
-  sha256 "bd3341231dc5be8f180e8c88e48d7d8402567a3432766d9a7027c0e465cd9d85"
+  version "0.5.10"
+  sha256 "518f95d17f6a6373d6829b0cfe22cc964c5350cd41793ff056d74acaf22863e2"
 
   url "https://github.com/VoiceStudio-Labs/VoiceStudio/releases/download/v#{version}/VoiceStudio-#{version}-mac-arm64.dmg"
   name "VoiceStudio"
