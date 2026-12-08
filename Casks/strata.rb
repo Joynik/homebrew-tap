@@ -11,7 +11,18 @@ cask "strata" do
 
   livecheck do
     url :url
-    strategy :github_latest
+    regex(/^v(\d+\.\d+\.\d+)$/i)
+    strategy :github_releases do |releases, regex|
+      # Strata can publish releases for other platforms without a macOS DMG.
+      releases.filter_map do |release|
+        next if release["draft"] || release["prerelease"]
+
+        version = release["tag_name"]&.[](regex, 1)
+        next unless version
+
+        version if release["assets"].any? { |asset| asset["name"] == "Strata-#{version}-macos-arm64.dmg" }
+      end
+    end
   end
 
   app "strata.app"
