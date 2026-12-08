@@ -31,6 +31,7 @@ macOS applications installed through Homebrew Cask.
 | [mackeep](https://github.com/Joynik/mackeep) | Backup and keep your application settings in sync | `brew install --cask joynik/tap/mackeep` |
 | [ohmyhf](https://github.com/fzlzjerry/ohmyhf/) | Unofficial cross-platform desktop client for the Hugging Face Hub | `brew install --cask joynik/tap/ohmyhf` |
 | [omniroute](https://github.com/diegosouzapw/OmniRoute/) | The Free AI Gateway | `brew install --cask joynik/tap/omniroute` |
+| [openbot](https://github.com/nightly-labs/openbot) | Local-first desktop workspace for AI agents (Apple Silicon) | `brew install --cask joynik/tap/openbot` |
 | [patchbay](https://github.com/Joynik/Patchbay) | Manage MCP server configurations across AI agents | `brew install --cask joynik/tap/patchbay` |
 | [virustotal](https://github.com/Jerry23011/VirusTotal-macOS/) | An elegant VirusTotal client built with Swift and SwiftUI | `brew install --cask joynik/tap/virustotal` |
 
