@@ -4,8 +4,6 @@ import argparse
 import hashlib
 import json
 import os
-import tempfile
-from contextlib import nullcontext
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -33,13 +31,11 @@ def download(url):
         return response.read()
 
 
-def checksum(url, expected=None, validator=None):
+def checksum(url, expected=None):
     if not url.startswith("https://"):
         raise ValueError("Only HTTPS archives are supported")
     # Never send the repository token to upstream download servers.
-    with urlopen(request(url), timeout=120) as response, (
-        tempfile.TemporaryFile() if validator else nullcontext(None)
-    ) as archive:
+    with urlopen(request(url), timeout=120) as response:
         if not response.geturl().startswith("https://"):
             raise ValueError("Insecure download redirect")
         if response.headers.get_content_type() in {"text/html", "application/json"}:
@@ -49,8 +45,6 @@ def checksum(url, expected=None, validator=None):
         while chunk := response.read(1024 * 1024):
             size += len(chunk)
             digest.update(chunk)
-            if archive is not None:
-                archive.write(chunk)
         if not size:
             raise ValueError("Empty release archive")
         content_length = response.headers.get("Content-Length")
@@ -59,24 +53,15 @@ def checksum(url, expected=None, validator=None):
         actual = digest.hexdigest()
         if expected and expected != f"sha256:{actual}":
             raise ValueError(f"GitHub asset digest mismatch: {url}")
-        if validator:
-            archive.seek(0)
-            validator(archive, url)
         return actual
 
 
-def archive_checksums(urls, package, version):
+def archive_checksums(urls):
     releases = {}
     assets = []
-    validator = None
-    if package == "osm":
-        import osm
-        validator = osm.validate_archive
     for url in urls:
         match = re.fullmatch(r'https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/?#]+)', url)
         if not match:
-            if package == "osm":
-                raise ValueError("OSM must use a GitHub release archive")
             assets.append(None)
             continue
         repository, encoded_tag, filename = match.groups()
@@ -87,8 +72,6 @@ def archive_checksums(urls, package, version):
             release = json.loads(download(api))
             if release["tag_name"] != tag or release["draft"] or release["prerelease"]:
                 raise ValueError(f"Not a stable published release: {repository} {tag}")
-            if package == "osm":
-                osm.validate_release(repository, tag, version, download)
             releases[key] = {asset["name"]: asset for asset in release["assets"] if asset["state"] == "uploaded"}
         asset = releases[key].get(unquote(filename))
         if not asset or asset["browser_download_url"] != url:
@@ -97,12 +80,12 @@ def archive_checksums(urls, package, version):
     # Preflight every platform before downloading any archives.
     def fetch(item):
         url, asset = item
-        return checksum(url, asset.get("digest") if asset else None, validator)
+        return checksum(url, asset.get("digest") if asset else None)
     with ThreadPoolExecutor(max_workers=3) as pool:
         return list(pool.map(fetch, zip(urls, assets)))
 
 
-def render(source, version, fetch=None, package=None):
+def render(source, version, fetch=None):
     if not re.fullmatch(r'\d+(?:\.\d+)+(?:[a-zA-Z0-9._+-]*)', version):
         raise ValueError("Unsupported release version")
     # shortcut: support the documented archive template; fail on complex recipes.
@@ -126,7 +109,7 @@ def render(source, version, fetch=None, package=None):
         urls.append(url)
     # All platforms must succeed before any file is written. Limit RAM and connections.
     if fetch is None:
-        hashes = archive_checksums(urls, package, version)
+        hashes = archive_checksums(urls)
     else:
         with ThreadPoolExecutor(max_workers=3) as pool:
             hashes = list(pool.map(fetch, urls))
@@ -146,5 +129,5 @@ if __name__ == '__main__':
     parser.add_argument('formula', type=Path)
     parser.add_argument('version')
     args = parser.parse_args()
-    updated = render(args.formula.read_text(), args.version, package=args.formula.stem)
+    updated = render(args.formula.read_text(), args.version)
     args.formula.write_text(updated)
