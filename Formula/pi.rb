@@ -2,17 +2,17 @@ class Pi < Formula
   desc "Extensible AI coding agent for the terminal"
   homepage "https://github.com/earendil-works/pi"
   license "MIT"
-  version "1.9.0"
+  version "1.9.1"
 
   depends_on macos: :ventura
 
   on_arm do
     url "https://github.com/earendil-works/pi/releases/download/v#{version}/pi-darwin-arm64.tar.gz"
-    sha256 "44f7e12c56ab2e444014dfc1ac5356be074f035d581da2b308514216aa2d38b9"
+    sha256 "583b9dfb0c676e9737961d992ce5b16bf364d3650b7a313fca023d7cf0529339"
   end
   on_intel do
     url "https://github.com/earendil-works/pi/releases/download/v#{version}/pi-darwin-x64.tar.gz"
-    sha256 "e19cb8c6e05d7278af059d715027355962b886bea9d56b5f828a77d8df7a04b5"
+    sha256 "4dd2b4211572806b786c0b556cb7a43effd62b007d7235394df1afcc335cc91f"
   end
 
   livecheck do
