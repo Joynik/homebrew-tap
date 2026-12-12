@@ -1,7 +1,7 @@
 class Memok < Formula
   desc "Search Obsidian vaults from MCP clients"
   homepage "https://github.com/Joynik/MemOk"
-  version "0.1.2"
+  version "0.2.0"
   license "Apache-2.0"
 
   livecheck do
@@ -13,18 +13,18 @@ class Memok < Formula
     depends_on macos: :big_sur
     depends_on arch: :arm64
     url "https://github.com/Joynik/MemOk/releases/download/#{version}/memok-#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "be7c6af5e3921faf75c48b8c9f2e423427e8435f4f028b85c8930a6b9e35638f"
+    sha256 "efd6d5ba6edbbee8d20bb3be09db7ce1631c69e9980194b9bf426fce36975345"
   end
 
   on_linux do
     on_arm do
       url "https://github.com/Joynik/MemOk/releases/download/#{version}/memok-#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "a0600c63288a31054493ff3c0f82e7568070c2aa812de607b65903d24628b8b2"
+      sha256 "caa72e93e7e669c99e979231a8c301ca4bed1789c1668f58f0d7457e4ba2ba33"
     end
 
     on_intel do
       url "https://github.com/Joynik/MemOk/releases/download/#{version}/memok-#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b364ffacff93eb96d8906a8eda1e636823ab7f07767cf0f5e6c58b0f2b48229c"
+      sha256 "2139d2ac0a86513d20bce082beeb7d8b828ed7fab8c08216943a58449294e2a9"
     end
   end
 
