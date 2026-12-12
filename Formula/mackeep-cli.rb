@@ -10,6 +10,7 @@ class MackeepCli < Formula
   license "GPL-3.0-or-later"
 
   on_macos do
+    depends_on arch: :arm64
     url "https://github.com/Joynik/mackeep/releases/download/0.27.0/mackeep-cli-0.27.0-macos-arm64.tar.gz"
     sha256 "60681657379a2481d1898d65249c74d704335c3c64f9b74672a2e34a74164ba4"
   end

@@ -7,6 +7,7 @@ cask "ohmyhf" do
   desc "Unofficial cross-platform desktop client for the Hugging Face Hub"
   homepage "https://github.com/fzlzjerry/ohmyhf/"
 
+  depends_on arch: :arm64
   depends_on :macos
 
   livecheck do

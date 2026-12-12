@@ -7,6 +7,7 @@ cask "cardinal" do
   desc "Fastest file searching tool for macOS"
   homepage "https://github.com/franciscoxc/cardinal"
 
+  depends_on arch: :arm64
   depends_on :macos
 
   livecheck do

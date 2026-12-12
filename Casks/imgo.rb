@@ -7,6 +7,7 @@ cask "imgo" do
   desc "Image optimization app for macOS."
   homepage "https://github.com/meowtec/imgo"
 
+  depends_on arch: :arm64
   depends_on :macos
 
   livecheck do

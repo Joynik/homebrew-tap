@@ -7,6 +7,7 @@ cask "strata" do
   desc "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware."
   homepage "https://github.com/Niko1221/Strata"
 
+  depends_on arch: :arm64
   depends_on :macos
 
   livecheck do
