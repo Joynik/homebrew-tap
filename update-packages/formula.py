@@ -1,4 +1,4 @@
-"""Update versioned HTTPS archives in a formula without evaluating Ruby code."""
+"""Update versioned HTTPS archives in a formula or cask without evaluating Ruby code."""
 
 import argparse
 import hashlib
@@ -56,11 +56,14 @@ def checksum(url, expected=None):
         return actual
 
 
+RELEASE_URL = re.compile(r'https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/?#]+)')
+
+
 def archive_checksums(urls):
     releases = {}
     assets = []
     for url in urls:
-        match = re.fullmatch(r'https://github\.com/([^/]+/[^/]+)/releases/download/([^/]+)/([^/?#]+)', url)
+        match = RELEASE_URL.fullmatch(url)
         if not match:
             assets.append(None)
             continue
@@ -85,9 +88,34 @@ def archive_checksums(urls):
         return list(pool.map(fetch, zip(urls, assets)))
 
 
+def render_cask(source, version):
+    # Only single-archive casks with a version template are supported.
+    fields = {}
+    for key in ("version", "url", "sha256"):
+        lines = re.findall(rf"^[ \t]*{key}\b.*$", source, re.M)
+        if key == "version":
+            lines = [line for line in lines if not line.strip().startswith(("version =", "version if "))]
+        if key == "url":
+            lines = [line for line in lines if not line.strip().startswith("url :")]
+        if len(lines) != 1 or not (match := re.fullmatch(rf'  {key} "([^"]+)"', lines[0])):
+            raise ValueError(f"Expected one simple cask {key}")
+        fields[key] = match[1]
+    if fields["version"] == version:
+        return source
+    template = fields["url"]
+    url = template.replace("#{version}", version)
+    if url == template or "#{" in url or not RELEASE_URL.fullmatch(url):
+        raise ValueError("Expected a versioned GitHub release URL")
+    digest, = archive_checksums([url])
+    source = VERSION.sub(lambda _: f'  version "{version}"', source)
+    return re.sub(r'^  sha256 "[^"]+"$', f'  sha256 "{digest}"', source, flags=re.M)
+
+
 def render(source, version, fetch=None):
     if not re.fullmatch(r'\d+(?:\.\d+)+(?:[a-zA-Z0-9._+-]*)', version):
         raise ValueError("Unsupported release version")
+    if source.startswith('cask "'):
+        return render_cask(source, version)
     # shortcut: support the documented archive template; fail on complex recipes.
     header, separator, body = source.partition("  def install\n")
     versions = list(VERSION.finditer(header))

@@ -6,16 +6,12 @@ on:
       kind:
         required: true
         type: string
-      package:
-        default: ""
-        type: string
     secrets:
       HOMEBREW_TAP_TOKEN:
         required: true
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: tap-package-updates
@@ -23,6 +19,7 @@ concurrency:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: macos-15-intel
     timeout-minutes: 45
     env:
@@ -39,10 +36,9 @@ jobs:
           python-version: "3.14"
       - name: Test shared updater and artifact validators
         run: python3 -m unittest discover -s update-packages -p 'test_*.py'
-      - name: Check versions and publish update PRs
+      - name: Check versions and push updates to main
         env:
           PACKAGE_KIND: ${{ inputs.kind }}
-          PACKAGE_NAME: ${{ inputs.package }}
           TAP_NAME: ${{ steps.homebrew.outputs.tap-name }}
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}

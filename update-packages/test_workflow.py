@@ -1,183 +1,134 @@
-"""Exercise shared shell orchestration with mocked external commands."""
-import json
+"""Run the updater against a local Git remote with offline release data."""
 import os
-import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import formula
 
 ROOT = Path(__file__).resolve().parents[1]
-STUB = r'''
-import json, os, pathlib, shutil, sys
-name = pathlib.Path(sys.argv[0]).name
-args = sys.argv[1:]
-root = pathlib.Path(os.environ['FIXTURE'])
-with (root / 'calls').open('a') as log:
-    log.write(json.dumps([name, *args]) + '\n')
-if name == 'brew':
-    if args[0] == 'livecheck':
-        package = args[-1].split('/')[-1]
-        if os.environ.get('LIVECHECK_FAIL') == package:
-            print('upstream livecheck detail')
-            sys.exit(1)
-        if os.environ.get('BAD_JSON') == package:
-            print('[]')
-        else:
-            print(json.dumps([{'version': {'latest': '99.0.0', 'outdated': True}}]))
-    elif args[0] == 'bump-cask-pr':
-        (root / 'pr').touch()
-elif name == 'gh':
-    if args[:2] == ['pr', 'list']:
-        if 'open' in args and (root / 'pr').exists():
-            print('123\tabc123')
-    elif args[:2] == ['pr', 'create']:
-        (root / 'pr').touch()
-    elif args[:2] == ['pr', 'merge'] and '--auto' in args and os.environ.get('MERGE_FALLBACK'):
-        print(os.environ.get('MERGE_ERROR', 'Branch does not have required protected branch rules'))
-        sys.exit(1)
-    elif args[:2] == ['pr', 'merge'] and '--auto' not in args and os.environ.get('DIRECT_MERGE_FAIL'):
-        print('Pull request is blocked by branch protection')
-        sys.exit(1)
-elif name == 'git':
-    if args[:2] == ['worktree', 'add']:
-        shutil.copytree(root / 'Formula', pathlib.Path(args[-2]) / 'Formula')
-    elif args[:2] == ['worktree', 'remove']:
-        shutil.rmtree(args[-1])
-elif name == 'python3':
-    if os.environ.get('DOWNLOAD_FAIL'):
-        sys.exit(1)
-'''
 
 
 class WorkflowTests(unittest.TestCase):
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, text=True).strip()
+
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
-        (self.root / 'bin').mkdir()
-        for command in ['brew', 'gh', 'git', 'python3']:
-            path = self.root / 'bin' / command
-            path.write_text(f'#!{sys.executable}\n' + STUB)
-            path.chmod(0o755)
-        for directory in ['Formula', 'Casks']:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.remote = self.root / 'remote.git'
+        self.git('init', '-q', '-b', 'main')
+        self.git('config', 'commit.gpgsign', 'false')
+        self.git('config', 'user.name', 'Test')
+        self.git('config', 'user.email', 'test@example.org')
+        self.git('init', '--bare', '-q', '-b', 'main', str(self.remote))
+        self.git('remote', 'add', 'origin', str(self.remote))
+        for directory in ('Casks', 'Formula'):
             (self.root / directory).mkdir()
-        for name in ['example', 'second']:
-            (self.root / 'Formula' / f'{name}.rb').write_text('')
-        (self.root / 'Casks/example.rb').write_text('cask "example" do\nend\n')
-        self.env = dict(os.environ, PATH=f"{self.root / 'bin'}:{os.environ['PATH']}",
-                        FIXTURE=str(self.root), TAP_NAME='joynik/tap',
-                        GH_TOKEN='test', HOMEBREW_GITHUB_API_TOKEN='test',
-                        GITHUB_REPOSITORY='Joynik/homebrew-tap')
+            for name in ('example', 'second'):
+                (self.root / directory / f'{name}.rb').write_text('# original\n')
+        self.git('add', 'Formula', 'Casks')
+        self.git('commit', '-qm', 'initial')
+        self.git('push', '-q', 'origin', 'main')
+        brew = self.root / 'brew'
+        brew.write_text("""#!/bin/sh
+[ "$1" = livecheck ] || exit 1
+echo "$4" >> calls
+case "$4" in
+  */example) [ -z "$FAIL" ] || { echo 'upstream error'; exit 1; } ;;
+esac
+echo '[{"version":{"latest":"99.0.0","outdated":true}}]'
+""")
+        brew.chmod(0o755)
+        (self.root / 'update-packages').mkdir()
+        (self.root / 'update-packages/formula.py').write_text("""import sys, os
+if os.getenv('DOWNLOAD_FAIL'):
+    sys.exit(1)
+with open(sys.argv[1], 'a') as f:
+    f.write('# ' + sys.argv[2] + '\\n')
+""")
 
-    def run_updater(self, shell='bash', **env):
-        result = subprocess.run([shell, str(ROOT / 'update-packages/update.sh')],
-                                cwd=self.root, env=self.env | env,
-                                text=True, capture_output=True)
-        log = self.root / 'calls'
-        calls = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
-        return result, calls
+    def run_updater(self, kind, **extra):
+        env = dict(os.environ, PATH=f"{self.root}:{os.environ['PATH']}",
+                   TAP_NAME='joynik/tap', GH_TOKEN='test', HOMEBREW_GITHUB_API_TOKEN='test',
+                   PACKAGE_KIND=kind, **extra)
+        return subprocess.run(['/bin/bash', str(ROOT / 'update-packages/update.sh')],
+                              cwd=self.root, env=env, text=True, capture_output=True)
 
-    def test_cask_creation_and_merge_fallback(self):
-        result, calls = self.run_updater(PACKAGE_KIND='cask', MERGE_FALLBACK='1')
+    def remote_git(self, *args):
+        return self.git('--git-dir', str(self.remote), *args)
+
+    def test_direct_push_for_both_catalogs(self):
+        for kind, directory, skipped in [
+            ('cask', 'Casks', ['macbeyond', 'mackeep', 'patchbay']),
+            ('formula', 'Formula', ['gitsync', 'kitflow', 'mackeep-cli', 'memok']),
+        ]:
+            for name in skipped:
+                (self.root / directory / f'{name}.rb').touch()
+            result = self.run_updater(kind)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual((self.root / 'calls').read_text().splitlines(),
+                             ['joynik/tap/example', 'joynik/tap/second'])
+            (self.root / 'calls').unlink()
+            for name in ('example', 'second'):
+                self.assertIn('99.0.0', self.remote_git('show', f'main:{directory}/{name}.rb'))
+        self.assertEqual(self.remote_git('branch', '--list'), '* main')
+        self.assertEqual(self.remote_git('rev-list', '--count', 'main'), '5')
+
+    def test_changed_recipe_is_preserved(self):
+        (self.root / 'Formula/example.rb').write_text('# concurrent change\n')
+        self.git('commit', '-qam', 'concurrent')
+        self.git('push', '-q', 'origin', 'main')
+        self.git('checkout', '-q', '--detach', 'HEAD^')
+        result = self.run_updater('formula')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('changed on main', result.stdout)
+        self.assertEqual(self.remote_git('show', 'main:Formula/example.rb'), '# concurrent change')
+        self.assertIn('99.0.0', self.remote_git('show', 'main:Formula/second.rb'))
+
+    def test_push_retries_after_rejection(self):
+        hook = self.remote / 'hooks/pre-receive'
+        hook.write_text('#!/bin/sh\n[ -f rejected ] || { touch rejected; exit 1; }\n')
+        hook.chmod(0o755)
+        result = self.run_updater('cask')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertTrue(any(c[:2] == ['brew', 'bump-cask-pr'] for c in calls))
-        self.assertEqual(sum(c[:3] == ['gh', 'pr', 'merge'] for c in calls), 2)
+        self.assertIn('Push attempt 1 failed', result.stdout)
+        self.assertEqual(self.remote_git('rev-list', '--count', 'main'), '3')
 
-    def test_clean_pr_falls_back_to_merge_with_matching_head(self):
-        result, calls = self.run_updater(
-            PACKAGE_KIND='cask', MERGE_FALLBACK='1',
-            MERGE_ERROR='GraphQL: Pull request Pull request is in clean status (enablePullRequestAutoMerge)')
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        merges = [c for c in calls if c[:3] == ['gh', 'pr', 'merge']]
-        self.assertEqual(len(merges), 2)
-        self.assertNotIn('--auto', merges[1])
-        self.assertIn('--squash', merges[1])
-        self.assertEqual(merges[1][-2:], ['--match-head-commit', 'abc123'])
-
-    def test_clean_pr_direct_merge_failure_is_reported(self):
-        result, calls = self.run_updater(
-            PACKAGE_KIND='cask', MERGE_FALLBACK='1', DIRECT_MERGE_FAIL='1',
-            MERGE_ERROR='GraphQL: Pull request Pull request is in clean status (enablePullRequestAutoMerge)')
+    def test_failed_download_never_publishes(self):
+        result = self.run_updater('formula', DOWNLOAD_FAIL='1')
         self.assertEqual(result.returncode, 1)
-        self.assertIn('Could not merge PR #123', result.stdout)
+        self.assertEqual(self.remote_git('rev-list', '--count', 'main'), '1')
+        self.assertEqual(self.git('worktree', 'list').count('\n'), 0)
 
-    def test_unrelated_auto_merge_error_does_not_attempt_direct_merge(self):
-        result, calls = self.run_updater(
-            PACKAGE_KIND='cask', MERGE_FALLBACK='1', MERGE_ERROR='GraphQL: Resource not accessible')
+    def test_livecheck_failure_continues(self):
+        result = self.run_updater('cask', FAIL='1')
         self.assertEqual(result.returncode, 1)
-        self.assertEqual(sum(c[:3] == ['gh', 'pr', 'merge'] for c in calls), 1)
+        self.assertIn('upstream error', result.stdout)
+        self.assertIn('99.0.0', self.remote_git('show', 'main:Casks/second.rb'))
 
-    def test_formula_creation_is_isolated_and_no_force_push(self):
-        result, calls = self.run_updater(PACKAGE_KIND='formula', PACKAGE_NAME='example')
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertTrue(any(c[:3] == ['git', 'worktree', 'add'] for c in calls))
-        self.assertTrue(any(c[:3] == ['git', 'worktree', 'remove'] for c in calls))
-        self.assertTrue(any(c[:3] == ['gh', 'pr', 'create'] for c in calls))
-        self.assertFalse(any('--force' in c and 'push' in c for c in calls))
-
-    def test_formula_network_commands_use_explicit_credentials(self):
-        result, calls = self.run_updater(PACKAGE_KIND='formula', PACKAGE_NAME='example')
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        network = [c for c in calls if c[0] == 'git' and ('fetch' in c or 'push' in c)]
-        self.assertEqual(len(network), 2)
-        for call in network:
-            self.assertIn('credential.helper=', call)
-            self.assertIn('credential.helper=!gh auth git-credential', call)
-            self.assertNotIn(self.env['GH_TOKEN'], call)
-
-    def test_failed_download_cleans_up_and_never_publishes(self):
-        result, calls = self.run_updater(PACKAGE_KIND='formula', DOWNLOAD_FAIL='1')
-        self.assertEqual(result.returncode, 1)
-        self.assertTrue(any('joynik/tap/second' in c for c in calls))
-        self.assertTrue(any(c[:3] == ['git', 'worktree', 'remove'] for c in calls))
-        self.assertFalse(any('push' in c or 'commit' in c for c in calls))
-        self.assertFalse(any(c[:3] == ['gh', 'pr', 'merge'] for c in calls))
-
-    def test_invalid_livecheck_does_not_publish_and_continues(self):
-        result, calls = self.run_updater(PACKAGE_KIND='formula', BAD_JSON='example')
-        self.assertEqual(result.returncode, 1)
-        self.assertTrue(any('joynik/tap/second' in c for c in calls))
-        self.assertFalse(any('bump-formula-example-99.0.0' in c for c in calls))
-
-    def test_bulk_discovers_added_packages_and_ignores_removed_packages(self):
-        for kind, directory in [('formula', 'Formula'), ('cask', 'Casks')]:
-            with self.subTest(kind=kind):
-                added = self.root / directory / 'new-package.rb'
-                added.write_text('')
-                (self.root / directory / 'example.rb').unlink()
-                result, calls = self.run_updater(PACKAGE_KIND=kind)
-                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                checked = {c[-1] for c in calls if c[:2] == ['brew', 'livecheck']}
-                expected = {f'joynik/tap/{p.stem}' for p in (self.root / directory).glob('*.rb')}
-                self.assertEqual(checked, expected)
-                (self.root / 'calls').unlink()
-
-    def test_empty_catalog_does_not_call_external_commands(self):
-        for kind, directory in [('formula', 'Formula'), ('cask', 'Casks')]:
-            with self.subTest(kind=kind):
-                for path in (self.root / directory).glob('*.rb'):
-                    path.unlink()
-                for shell in ['bash', '/bin/bash']:
-                    with self.subTest(shell=shell):
-                        result, calls = self.run_updater(shell=shell, PACKAGE_KIND=kind)
-                        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                        self.assertEqual(calls, [])
-
-    def test_failed_livecheck_preserves_upstream_diagnostic(self):
-        result, calls = self.run_updater(PACKAGE_KIND='formula', LIVECHECK_FAIL='example')
-        self.assertEqual(result.returncode, 1)
-        self.assertIn('upstream livecheck detail', result.stdout)
-        self.assertTrue(any('joynik/tap/second' in c for c in calls))
-
-    def test_unknown_package_is_rejected(self):
-        result = subprocess.run(['bash', str(ROOT / 'update-packages/update.sh')],
-                                cwd=self.root, env=self.env | {'PACKAGE_NAME': '../bad'},
-                                capture_output=True)
-        self.assertEqual(result.returncode, 1)
+    def test_empty_catalog(self):
+        for path in (self.root / 'Casks').glob('*.rb'):
+            path.unlink()
+        self.assertEqual(self.run_updater('cask').returncode, 0)
         self.assertFalse((self.root / 'calls').exists())
 
 
-if __name__ == '__main__':
-    unittest.main()
+class CaskTests(unittest.TestCase):
+    def test_cask_templates(self):
+        for path in (ROOT / 'Casks').glob('*.rb'):
+            source = path.read_text()
+            with self.subTest(path=path), patch.object(formula, 'archive_checksums', return_value=['a' * 64]) as fetch:
+                output = formula.render(source, '99.0.0')
+                self.assertIn('99.0.0', fetch.call_args.args[0][0])
+                self.assertIn('version "99.0.0"', output)
+                self.assertIn('sha256 "' + 'a' * 64 + '"', output)
+                self.assertEqual(output.split('  url ', 1)[1], source.split('  url ', 1)[1])
+
+    def test_multiple_archives_rejected(self):
+        source = (ROOT / 'Casks/openbot.rb').read_text()
+        with self.assertRaises(ValueError):
+            formula.render(source + '  url "https://example.org"\n', '99.0.0')
