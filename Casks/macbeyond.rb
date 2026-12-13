@@ -1,6 +1,6 @@
 cask "macbeyond" do
-  version "0.1.2"
-  sha256 "b7a461d223d5f38fe8e3dd4660c2f77b730a4fd417d2bd6656d5433436f9621d"
+  version "0.2.0"
+  sha256 "1fb8dd655d51e3327271cb26787f41dd3972013fa95def5614a891689c6d0769"
 
   url "https://github.com/Joynik/MacBeyond/releases/download/#{version}/MacBeyond-#{version}-macos-arm64.dmg"
   name "MacBeyond"
