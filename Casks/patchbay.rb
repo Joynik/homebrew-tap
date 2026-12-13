@@ -1,6 +1,6 @@
 cask "patchbay" do
-  version "0.12.0"
-  sha256 "4b902f1500626fe12d5bff5710269e471e9c1d0702c778725d8928319ae6b248"
+  version "0.13.0"
+  sha256 "1726a6c51ea40673a751bb92dfeb5be73715c677c24fa79c3210e6383964ddb4"
 
   url "https://github.com/Joynik/Patchbay/releases/download/#{version}/Patchbay-#{version}-macos-arm64.dmg"
   name "Patchbay"
