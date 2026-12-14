@@ -67,8 +67,10 @@ Replace `<cask>` or `<formula>` with a package name from the tables above.
 ## Run GitSync as a service
 
 1. Run `gitsync init` to create a configuration file.
-2. Open the file printed by the command and replace the example repositories with your own. Use absolute paths.
-3. Run `brew services start gitsync` as the same user. On Linux, this requires a running systemd user session.
+2. Open the file printed by the command and replace the example repositories with your own. Use
+   absolute paths.
+3. Run `brew services start gitsync` as the same user. On Linux, this requires a running systemd
+   user session.
 
 Check the service with `brew services info gitsync`. The log is at
 `$(brew --prefix)/var/log/gitsync.log`. Stop the service with
