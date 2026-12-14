@@ -26,6 +26,7 @@ macOS applications installed through Homebrew Cask.
 | Package | Description | Install |
 | --- | --- | --- |
 | [cardinal](https://github.com/franciscoxc/cardinal) | Fastest file searching tool for macOS | `brew install --cask joynik/tap/cardinal` |
+| [diycat](https://github.com/Joynik/DIYCat) | Local catalog for electronic components and DIY projects | `brew install --cask joynik/tap/diycat` |
 | [imgo](https://github.com/meowtec/imgo) | Image optimization app for macOS. | `brew install --cask joynik/tap/imgo` |
 | [machstruct](https://github.com/lustech/MachStruct) | Native macOS viewer and editor for JSON, XML, YAML, CSV | `brew install --cask joynik/tap/machstruct` |
 | [mackeep](https://github.com/Joynik/mackeep) | Backup and keep your application settings in sync | `brew install --cask joynik/tap/mackeep` |

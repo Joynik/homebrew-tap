@@ -64,7 +64,7 @@ publish_update() (
 for package_file in "${package_files[@]}"; do
   # Personal packages are managed outside the daily updater.
   case "$package_file" in
-    Casks/macbeyond.rb|Casks/mackeep.rb|Casks/patchbay.rb) continue ;;
+    Casks/diycat.rb|Casks/macbeyond.rb|Casks/mackeep.rb|Casks/patchbay.rb) continue ;;
     Formula/gitsync.rb|Formula/kitflow.rb|Formula/mackeep-cli.rb|Formula/memok.rb) continue ;;
   esac
   package_name="${package_file##*/}"
