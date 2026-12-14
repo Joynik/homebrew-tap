@@ -1,6 +1,6 @@
 cask "diycat" do
-  version "0.4.0"
-  sha256 "d6b4d6f4f0d566581774d342017f47e76e21d83d9b26a3acaea870f033fbb574"
+  version "0.5.0"
+  sha256 "330b8c25d21709ac6c6ba9b4506453316bb83b0d283e18135305fb7de2f6f5cb"
 
   url "https://github.com/Joynik/DIYCat/releases/download/#{version}/DIYCat-#{version}-macos-arm64.dmg"
   name "DIYCat"
