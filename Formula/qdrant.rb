@@ -2,27 +2,27 @@ class Qdrant < Formula
   desc "Vector search engine and database for AI applications"
   homepage "https://qdrant.tech"
   license "Apache-2.0"
-  version "1.20.3"
+  version "1.20.4"
 
   on_macos do
     on_arm do
       url "https://github.com/qdrant/qdrant/releases/download/v#{version}/qdrant-aarch64-apple-darwin.tar.gz"
-      sha256 "aa68b0cfeb32a042b12af06de72f30c550e3407c851156693b0edd64b9db9729" # arm
+      sha256 "35dd9ce3b22d4f5b6404997032b7fae0fc20fcce522d81ecaafb9a084658bea8" # arm
     end
     on_intel do
       url "https://github.com/qdrant/qdrant/releases/download/v#{version}/qdrant-x86_64-apple-darwin.tar.gz"
-      sha256 "e8d1f84d8791e5e08b5920a1a968924dda3add6d3391ed84b22e905197faad73" # intel
+      sha256 "aadf33e2cb28228196b7137d780a82d70171c509f9a28e9181da03aea8556be3" # intel
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/qdrant/qdrant/releases/download/v#{version}/qdrant-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "d6e2c5b7f2bd4a35a9aca8ca810bb22cae4a1eee4038cb92b458cac346c4bf41"
+      sha256 "71d8fd04eba1f55410dd2a2445f68a52c65af2df50869c009d61d08c436d92ae"
     end
     on_intel do
       url "https://github.com/qdrant/qdrant/releases/download/v#{version}/qdrant-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "3d0dc4b50492afa37fb4657a605211e86c8e4c9ba53f31161f72ed5c60fc24a2"
+      sha256 "fedecfafd69993441912f779323b8a016145c05ec00feafc13ca71984c09fe38"
     end
   end
 
