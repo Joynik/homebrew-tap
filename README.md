@@ -47,6 +47,7 @@ Command-line tools and services installed through Homebrew.
 | [mackeep-cli](https://github.com/Joynik/mackeep) | Backup and keep your application settings in sync | `brew install joynik/tap/mackeep-cli` |
 | [pi](https://github.com/earendil-works/pi) | Extensible AI coding agent for the terminal | `brew install joynik/tap/pi` |
 | [qdrant](https://qdrant.tech) | Vector search engine and database for AI applications | `brew install joynik/tap/qdrant` |
+| [sculta](https://github.com/wrong-nebula/sculta) | 3D modeling CLI and MCP server for macOS on Apple Silicon | `brew install joynik/tap/sculta` |
 
 ## Installation
 
