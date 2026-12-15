@@ -2,10 +2,10 @@ cask "openbot" do
   version "0.89.0"
   sha256 "a4f059ab2ab602feb590f088de9ab9981f5ee4c407cc634dbc19eb7e30405e82"
 
-  url "https://github.com/nightly-labs/openbot/releases/download/v#{version}/OpenBot-#{version}-arm64.dmg"
+  url "https://github.com/openbot-hub/openbot/releases/download/v#{version}/OpenBot-#{version}-arm64.dmg"
   name "OpenBot"
   desc "Local-first desktop workspace for AI agents"
-  homepage "https://github.com/nightly-labs/openbot"
+  homepage "https://github.com/openbot-hub"
 
   livecheck do
     url :homepage
