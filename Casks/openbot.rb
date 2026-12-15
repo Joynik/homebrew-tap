@@ -5,7 +5,7 @@ cask "openbot" do
   url "https://github.com/openbot-hub/openbot/releases/download/v#{version}/OpenBot-#{version}-arm64.dmg"
   name "OpenBot"
   desc "Local-first desktop workspace for AI agents"
-  homepage "https://github.com/openbot-hub"
+  homepage "https://github.com/openbot-hub/openbot/"
 
   livecheck do
     url :homepage
