@@ -34,6 +34,7 @@ macOS applications installed through Homebrew Cask.
 | [omniroute](https://github.com/diegosouzapw/OmniRoute/) | The Free AI Gateway | `brew install --cask joynik/tap/omniroute` |
 | [openbot](https://github.com/nightly-labs/openbot) | Local-first desktop workspace for AI agents (Apple Silicon) | `brew install --cask joynik/tap/openbot` |
 | [patchbay](https://github.com/Joynik/Patchbay) | Manage MCP server configurations across AI agents | `brew install --cask joynik/tap/patchbay` |
+| [toolatlas](https://github.com/Joynik/ToolAtlas) | Manage Homebrew packages, global tools and developer utilities | `brew install --cask joynik/tap/toolatlas` |
 | [virustotal](https://github.com/Jerry23011/VirusTotal-macOS/) | An elegant VirusTotal client built with Swift and SwiftUI | `brew install --cask joynik/tap/virustotal` |
 
 ## Available formulae
