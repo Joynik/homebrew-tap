@@ -6,22 +6,22 @@
 class MackeepCli < Formula
   desc "Backup and keep your application settings in sync"
   homepage "https://github.com/Joynik/Mackeep"
-  version "0.29.0"
+  version "0.30.0"
   license "GPL-3.0-or-later"
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/Joynik/Mackeep/releases/download/0.29.0/mackeep-cli-0.29.0-macos-arm64.tar.gz"
-    sha256 "f575a0fcbfe1f60e21f17eba06ffa48377561871e4180fc57e5d3521a40faf10"
+    url "https://github.com/Joynik/Mackeep/releases/download/0.30.0/mackeep-cli-0.30.0-macos-arm64.tar.gz"
+    sha256 "5ca4c811a349859bf5f30af0af8fd865588fb0adcc7a2c7da308f1325cea15b6"
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Joynik/Mackeep/releases/download/0.29.0/mackeep-cli-0.29.0-linux-arm64.tar.gz"
-      sha256 "660f22f9ee9327cc404b98cad4ba89aceaaab43af809496d73fbe5058a09c209"
+      url "https://github.com/Joynik/Mackeep/releases/download/0.30.0/mackeep-cli-0.30.0-linux-arm64.tar.gz"
+      sha256 "712b7a30b303c2b8739b3d949ce5a8c9494d7e2a7a1363876353b512b8aa9364"
     else
-      url "https://github.com/Joynik/Mackeep/releases/download/0.29.0/mackeep-cli-0.29.0-linux-x86_64.tar.gz"
-      sha256 "7948118af17ad3d8230c59972316d874af55e5a82ba96d75af285d11e59e0bc9"
+      url "https://github.com/Joynik/Mackeep/releases/download/0.30.0/mackeep-cli-0.30.0-linux-x86_64.tar.gz"
+      sha256 "ec363b98e0f83f355fbbfb9252a2ff24bf91126463365e3607f19a7d3ee3288b"
     end
   end
 
