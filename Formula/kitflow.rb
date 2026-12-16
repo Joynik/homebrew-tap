@@ -3,23 +3,23 @@
 class Kitflow < Formula
   desc "Start projects and maintain configuration standards"
   homepage "https://github.com/Joynik/KitFlow"
-  version "0.23.2"
+  version "0.24.0"
 
   on_macos do
     depends_on macos: :sequoia
     depends_on arch: :arm64
 
-    url "https://github.com/Joynik/KitFlow/releases/download/0.23.2/kitflow-0.23.2-macos-arm64.tar.gz"
-    sha256 "05fb60c46f1649bae990cfc31392d9530bd7328ede4c834ad7ae9be10e4411ac"
+    url "https://github.com/Joynik/KitFlow/releases/download/0.24.0/kitflow-0.24.0-macos-arm64.tar.gz"
+    sha256 "4b94ffd7b5dfeac056a38db59dcffaaf20c6f18c0c8c37de3acaa4f3cfb395d4"
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Joynik/KitFlow/releases/download/0.23.2/kitflow-0.23.2-linux-arm64.tar.gz"
-      sha256 "8acd0ed2fb9a39badaa4eea40403980daa430494f317b5c395ecd223f1a57612"
+      url "https://github.com/Joynik/KitFlow/releases/download/0.24.0/kitflow-0.24.0-linux-arm64.tar.gz"
+      sha256 "6c661c240441ed7fe1b651a1aa54123639e32552627f6f8ba176baa9d3fe9ca9"
     else
-      url "https://github.com/Joynik/KitFlow/releases/download/0.23.2/kitflow-0.23.2-linux-x86_64.tar.gz"
-      sha256 "89ce95e23c91500ce01ae64ed1d26991a1d0865d1b4e0b805f802640aacb4961"
+      url "https://github.com/Joynik/KitFlow/releases/download/0.24.0/kitflow-0.24.0-linux-x86_64.tar.gz"
+      sha256 "acc87c36302c30cd135d97d207c5e50191fee4767a3aab702833900748d0ab4e"
     end
   end
 
