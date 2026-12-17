@@ -1,6 +1,6 @@
 cask "strata" do
-  version "0.2.32"
-  sha256 "6e3138211b6a9d39d55e8c6403387861ad7440d01645069ba2c38a3105731df0"
+  version "0.2.33"
+  sha256 "333c0b6dc227da766cfaa77be6fee59e9f7ed1ce08744ade14c1d9db0db233b5"
 
   url "https://github.com/Niko1221/Strata/releases/download/v#{version}/Strata-#{version}-macos-arm64.dmg"
   name "Strata"
