@@ -1,0 +1,19 @@
+class Codegraph < Formula
+  desc "Trace code dependencies and change impact from the command line"
+  homepage "https://github.com/Joynik/Codegraph"
+  url "https://github.com/Joynik/Codegraph/releases/download/0.1.0/codegraph-0.1.0-macos-arm64.tar.gz"
+  version "0.1.0"
+  sha256 "1187e8805d241ac62db7f1a72526217986e4f186b2a7275ca521c980ecd49fe8"
+  license "Apache-2.0"
+
+  depends_on arch: :arm64
+  depends_on :macos
+
+  def install
+    bin.install "codegraph"
+  end
+
+  test do
+    assert_match "codegraph #{version}", shell_output("#{bin}/codegraph -V")
+  end
+end
