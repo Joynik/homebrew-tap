@@ -1,6 +1,6 @@
 cask "mackeep" do
-  version "0.31.3"
-  sha256 "471c30d3b2832a0ecc78c9064d0141df707853c800745e3b53e8951696232492"
+  version "0.31.5"
+  sha256 "61507d5d301a332ca6431cf2f809ec60ae730e7f089294250b51d9bb7c7f53b4"
 
   url "https://github.com/Joynik/Mackeep/releases/download/#{version}/Mackeep-#{version}-macos-arm64.dmg"
   name "Mackeep"
