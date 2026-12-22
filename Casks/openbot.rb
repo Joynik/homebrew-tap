@@ -1,6 +1,6 @@
 cask "openbot" do
-  version "0.92.0"
-  sha256 "283d6b4be93cf4d3d5f62b6521ca1038dbdd2c5265799d4f1ddecbb54d22e57c"
+  version "0.94.0"
+  sha256 "195f14d0b41185b8279e12e93ae957149a68e56737766c2a8a15d4219a25c279"
 
   url "https://github.com/openbot-hub/openbot/releases/download/v#{version}/OpenBot-#{version}-arm64.dmg"
   name "OpenBot"
