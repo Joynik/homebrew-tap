@@ -1,9 +1,9 @@
 class Codegraph < Formula
   desc "Trace code dependencies and change impact from the command line"
   homepage "https://github.com/Joynik/Codegraph"
-  url "https://github.com/Joynik/Codegraph/releases/download/0.10.0/codegraph-0.10.0-macos-arm64.tar.gz"
-  version "0.10.0"
-  sha256 "929e960d52b1ef9b5ec8f1b7b14245ec6bf4ec7d2e39f37c628f7901a332e854"
+  url "https://github.com/Joynik/Codegraph/releases/download/0.10.1/codegraph-0.10.1-macos-arm64.tar.gz"
+  version "0.10.1"
+  sha256 "e4c02e0ecc50244ffdb98ae51a94a93b56ca083c4f8691e803d1bc71ec2df721"
   license "Apache-2.0"
 
   depends_on arch: :arm64
