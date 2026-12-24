@@ -1,11 +1,11 @@
 cask "omniroute" do
-  version "3.8.55"
-  sha256 "8ca785af90baa267660f42770fa4601850840bdb47c751ee651daa1ede110cf4"
+  version "3.8.56"
+  sha256 "40e7491659dccec03cd1204d0b224151ea78be3c50275d08d60c76331748a574"
 
-  url "https://github.com/diegosouzapw/OmniRoute/releases/download/v#{version}/OmniRoute-#{version}.dmg"
+  url "https://github.com/cheaper-inference/OmniRoute/releases/download/v#{version}/OmniRoute-#{version}-arm64.dmg"
   name "OmniRoute"
   desc "The Free AI Gateway"
-  homepage "https://github.com/diegosouzapw/OmniRoute/"
+  homepage "https://github.com/cheaper-inference/OmniRoute"
 
   depends_on :macos
 
