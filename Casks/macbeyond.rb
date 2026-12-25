@@ -1,6 +1,6 @@
 cask "macbeyond" do
-  version "0.3.0"
-  sha256 "33c9b343d92bd5a637671a80e1ee5181df2937a52e241402884ea43485e6b96f"
+  version "0.3.2"
+  sha256 "bc3a39002dd528d3e68c335adac6cf26bee27b8e8cbc12c23a7e3bfcbb23ec21"
 
   url "https://github.com/Joynik/MacBeyond/releases/download/#{version}/MacBeyond-#{version}-macos-arm64.dmg"
   name "MacBeyond"
@@ -20,4 +20,6 @@ cask "macbeyond" do
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/MacBeyond.app"]
   end
+
+  uninstall quit: "local.macbeyond.app"
 end
