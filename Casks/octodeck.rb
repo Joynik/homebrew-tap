@@ -1,11 +1,11 @@
-cask "toolatlas" do
+cask "octodeck" do
   version "0.1.0"
   sha256 "0a1b372c32464b6b7ef1876a396f69ad39c4ccc5a7f7342174fcd5f7a4d6304b"
 
-  url "https://github.com/Joynik/ToolAtlas/releases/download/#{version}/ToolAtlas-#{version}-macos-arm64.dmg"
-  name "ToolAtlas"
+  url "https://github.com/Joynik/OctoDeck/releases/download/#{version}/ToolAtlas-#{version}-macos-arm64.dmg"
+  name "OctoDeck"
   desc "Manage Homebrew packages, global tools and developer utilities"
-  homepage "https://github.com/Joynik/ToolAtlas"
+  homepage "https://github.com/Joynik/OctoDeck"
 
   livecheck do
     url :url
