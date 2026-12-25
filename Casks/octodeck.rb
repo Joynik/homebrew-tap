@@ -1,8 +1,8 @@
 cask "octodeck" do
-  version "0.1.0"
-  sha256 "0a1b372c32464b6b7ef1876a396f69ad39c4ccc5a7f7342174fcd5f7a4d6304b"
+  version "0.2.0"
+  sha256 "937eb6db15f94efc3171e7b9e097d161e71f397e263b0783c18560ab78dc1532"
 
-  url "https://github.com/Joynik/OctoDeck/releases/download/#{version}/ToolAtlas-#{version}-macos-arm64.dmg"
+  url "https://github.com/Joynik/OctoDeck/releases/download/#{version}/OctoDeck-#{version}-macos-arm64.dmg"
   name "OctoDeck"
   desc "Manage Homebrew packages, global tools and developer utilities"
   homepage "https://github.com/Joynik/OctoDeck"
@@ -15,9 +15,9 @@ cask "octodeck" do
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
-  app "ToolAtlas.app"
+  app "OctoDeck.app"
 
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/ToolAtlas.app"]
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/OctoDeck.app"]
   end
 end
