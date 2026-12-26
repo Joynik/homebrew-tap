@@ -1,6 +1,6 @@
 cask "burnish" do
-  version "0.2.0"
-  sha256 "03ae96262b9d9938a1c8dfa6f7464dd23e3aa0d068fd669b55dc52e84e39269e"
+  version "0.3.0"
+  sha256 "d2839a468ca235c09054c619a18e4895b42d23acb8947040821d971839d3890b"
 
   url "https://github.com/Joynik/Burnish/releases/download/#{version}/Burnish-#{version}-macos-arm64.dmg"
   name "Burnish"
