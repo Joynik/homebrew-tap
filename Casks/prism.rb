@@ -1,6 +1,6 @@
 cask "prism" do
   version "1.4.4"
-  sha256 "d2839a468ca235c09054c619a18e4895b42d23acb8947040821d971839d3890b"
+  sha256 "fe85f9e06385dc5b8881f1dd67dbf8b779f438e0959e76530046ad107b4caa0c"
 
   url "https://github.com/FortoGraphy/prism-download-manager/releases/download/v#{version}/Prism_#{version}_aarch64.dmg"
   name "Prism"
