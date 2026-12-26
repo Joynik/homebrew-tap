@@ -1,6 +1,6 @@
 cask "octodeck" do
-  version "0.2.0"
-  sha256 "937eb6db15f94efc3171e7b9e097d161e71f397e263b0783c18560ab78dc1532"
+  version "0.3.0"
+  sha256 "8fdac8c11be0e2911e16e50b9c45fed6cfe802a595c310838c2e3c2d8776c87a"
 
   url "https://github.com/Joynik/OctoDeck/releases/download/#{version}/OctoDeck-#{version}-macos-arm64.dmg"
   name "OctoDeck"
