@@ -2,7 +2,7 @@ cask "prism" do
   version "1.4.4"
   sha256 "d2839a468ca235c09054c619a18e4895b42d23acb8947040821d971839d3890b"
 
-  url "hhttps://github.com/FortoGraphy/prism-download-manager/releases/download/v#{version}/Prism_#{version}_aarch64.dmg"
+  url "https://github.com/FortoGraphy/prism-download-manager/releases/download/v#{version}/Prism_#{version}_aarch64.dmg"
   name "Prism"
   desc "Free, open-source IDM alternative for Windows, macOS and Linux — up to 32 connections, browser integration, video & MP3 downloads, torrents, crash-safe resume."
   homepage "https://github.com/FortoGraphy/prism-download-manager"
