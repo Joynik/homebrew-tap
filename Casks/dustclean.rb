@@ -16,4 +16,8 @@ cask "dustclean" do
   depends_on :macos
 
   app "DustClean.app"
+
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/DustClean.app"]
+  end
 end
