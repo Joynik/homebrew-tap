@@ -1,6 +1,6 @@
 cask "disktree" do
-  version "0.11.0"
-  sha256 "942f2508fbbbd6901f796494492b16250d52227155b0ab59f6a5a446b033600b"
+  version "1.6.0"
+  sha256 "97ad7bdf11d7a34ab2fe2b2be19d5bd75c553326390b3c2a92a653170624c6d1"
 
   url "https://github.com/tobi/disktree/releases/download/v#{version}/disktree-#{version}-aarch64-macos.zip"
   name "disktree"
