@@ -1,9 +1,9 @@
 class Sculta < Formula
   desc "Headless 3D modeling engine and MCP server for AI agents"
   homepage "https://github.com/wrong-nebula/sculta"
-  version "0.5.1"
+  version "0.6.0"
   url "https://github.com/wrong-nebula/sculta/releases/download/v#{version}/sculta-macos-aarch64.tar.gz"
-  sha256 "2b716db7aa8a5c8d9ea62dedef3061edc72f3fa901c6db7712acef8a886c61db"
+  sha256 "11931dc683487fd4a494975b23c4d63b44dd5b50ab285766d333528525a4b148"
   license "GPL-3.0-or-later"
 
   livecheck do
