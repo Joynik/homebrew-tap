@@ -1,6 +1,6 @@
 cask "dustclean" do
-  version "0.2.0"
-  sha256 "d280d176f79cd5fc8c7f7b4973749353df016ed060d68d74bf627a8bc29b7fd6"
+  version "0.3.0"
+  sha256 "3576543c3f76249a1b9dde9bacdf7df19e87c9e575bde8c928f7e45f508b0292"
 
   url "https://github.com/Joynik/DustClean/releases/download/#{version}/DustClean-#{version}-macos-arm64.dmg"
   name "DustClean"
