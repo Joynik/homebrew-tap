@@ -1,9 +1,9 @@
 class Codegraph < Formula
   desc "Trace code dependencies and change impact from the command line"
   homepage "https://github.com/Joynik/Codegraph"
-  url "https://github.com/Joynik/Codegraph/releases/download/0.11.0/codegraph-0.11.0-macos-arm64.tar.gz"
-  version "0.11.0"
-  sha256 "70a6d055a2dd5916fbec0f48bee3c155fdb1dee6eeb25f848147f01511bd0017"
+  url "https://github.com/Joynik/Codegraph/releases/download/0.12.0/codegraph-0.12.0-macos-arm64.tar.gz"
+  version "0.12.0"
+  sha256 "29a6e87edbf6e3348eb9536752ee8c3ddc05c2ed800f3a771cd0dd80e9984eae"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -11,8 +11,8 @@ class Codegraph < Formula
 
   def install
     bin.install "codegraph"
-    libexec.install "codegraph-native-rust", "codegraph-native-python"
-    prefix.install "LICENSE-ty"
+    libexec.install "codegraph-native-rust", "codegraph-native-python", "codegraph-native-dart"
+    prefix.install "LICENSE-ty", "LICENSE-dart"
     bin.install_symlink "codegraph" => "cg"
   end
 
