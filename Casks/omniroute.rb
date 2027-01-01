@@ -1,6 +1,6 @@
 cask "omniroute" do
-  version "3.8.56"
-  sha256 "40e7491659dccec03cd1204d0b224151ea78be3c50275d08d60c76331748a574"
+  version "3.8.57"
+  sha256 "842f8152f5e163dbb34f33f19f5b958bc2f99a7ab0965c155505388f434ebcd2"
 
   url "https://github.com/cheaper-inference/OmniRoute/releases/download/v#{version}/OmniRoute-#{version}-arm64.dmg"
   name "OmniRoute"
